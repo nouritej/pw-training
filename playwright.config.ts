@@ -26,10 +26,13 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
+    baseURL:'https://simplecommerce1nz5qlcr-nouha.functions.fnc.fr-par.scw.cloud',
+  
     // baseURL: 'http://localhost:3000',
 
     /* Collect trace when retrying the failed test. See https://playwright.dev/docs/trace-viewer */
     trace: 'on-first-retry',
+    locale: 'fr-FR',
   },
 
   /* Configure projects for major browsers */
