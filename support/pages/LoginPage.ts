@@ -58,10 +58,35 @@ export class LoginPage {
     await form.getByRole("button", { name: "Inscription" }).click();
   }
 
+  // Ancienne version : déconnexion par l'interface (menu du compte -> "Déconnexion")
+  // async logout() {
+  //   // Le menu du compte affiche l'email de l'utilisateur connecté
+  //   await this.page.locator("#top_page").getByRole("button", { name: "@" }).click();
+  //   await this.page.getByRole("link", { name: "Déconnexion" }).click();
+  //   await expect(this.page.getByRole("link", { name: "Compte" })).toBeVisible();
+  // }
+
+  // Nouvelle version : déconnexion par l'API (DELETE /api/login/).
+  // page.request envoie le cookie de session du navigateur, que l'API invalide.
   async logout() {
-    // Le menu du compte affiche l'email de l'utilisateur connecté
-    await this.page.locator("#top_page").getByRole("button", { name: "@" }).click();
-    await this.page.getByRole("link", { name: "Déconnexion" }).click();
+    // Ancienne version : vérification manuelle du statut de la réponse
+    // const response = await this.page.request.delete("/api/login/");
+    // expect(response.ok()).toBeTruthy();
+
+    // Étape 1 : demander à l'API de fermer la session.
+    // - On passe par page.request : il envoie automatiquement le cookie "sessionid"
+    //   du navigateur, l'API sait donc quelle session fermer.
+    // - failOnStatusCode : la requête lève une erreur si le statut n'est pas 2xx/3xx,
+    //   donc pas besoin de vérifier la réponse nous-mêmes.
+    await this.page.request.delete("/api/login/", { failOnStatusCode: true });
+
+    // Étape 2 : recharger une page.
+    // La page affichée est encore celle d'avant (où l'on était connecté) :
+    // il faut une nouvelle navigation pour voir l'état réel du site.
+    await this.page.goto("");
+
+    // Étape 3 : vérifier que la déconnexion a réussi.
+    // Quand on est déconnecté, le lien "Compte" remplace l'email dans l'en-tête.
     await expect(this.page.getByRole("link", { name: "Compte" })).toBeVisible();
   }
 }

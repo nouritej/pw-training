@@ -42,6 +42,7 @@ test('récupération du panier au login (utilisateur existant)', async ({ loginP
 
   // Je me reconnecte -> le panier contient 1 produit
   await workflow.login(EMAIL, PASSWORD);
+  await productPage.goto(PRODUCT_1);
   await productPage.expectBasketCount(1);
 });
 
@@ -65,5 +66,6 @@ test('fusion de panier au login (utilisateur existant)', async ({ loginPage, wor
 
   // Je me reconnecte -> le panier contient 2 produits
   await workflow.login(EMAIL, PASSWORD);
+  await productPage.goto(PRODUCT_1);
   await productPage.expectBasketCount(2);
 });

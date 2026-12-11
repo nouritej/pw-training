@@ -36,10 +36,26 @@ export class BasketPage {
 
   // Nouvelle version : utilise la fixture "request" (isolée du navigateur, ses propres cookies)
   async emptyViaApi(email: string, password: string) {
+    // Étape 1 : préparer l'authentification "Basic".
+    // L'API attend "email:motdepasse" encodé en base64,
+    // envoyé dans l'en-tête Authorization sous la forme "Basic <token>".
     const token = Buffer.from(`${email}:${password}`).toString("base64");
-    const response = await this.request.delete("/api/basket/", {
+
+    // Ancienne version : vérification manuelle du statut de la réponse
+    // const response = await this.request.delete("/api/basket/", {
+    //   headers: { Authorization: `Basic ${token}` },
+    // });
+    // expect(response.ok()).toBeTruthy();
+
+    // Étape 2 : supprimer le panier de l'utilisateur.
+    // - DELETE /api/basket/ supprime le panier en cours ; le site en recrée un vide.
+    // - On passe par la fixture request (isolée du navigateur) : pas besoin des cookies
+    //   du navigateur, l'en-tête Authorization suffit pour savoir de quel compte il s'agit.
+    // - failOnStatusCode : la requête lève une erreur si le statut n'est pas 2xx/3xx
+    //   (ex. mauvais identifiants), donc pas besoin de vérifier la réponse nous-mêmes.
+    await this.request.delete("/api/basket/", {
       headers: { Authorization: `Basic ${token}` },
+      failOnStatusCode: true,
     });
-    expect(response.ok()).toBeTruthy();
   }
 }
