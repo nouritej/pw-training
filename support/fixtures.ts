@@ -30,8 +30,8 @@ const test = base.extend<CustomFixtures>({
   homePage: async ({ page }, use) => {
     await use(new HomePage(page));
   },
-  basketPage: async ({ page }, use) => {
-    await use(new BasketPage(page));
+  basketPage: async ({ page, request }, use) => {
+    await use(new BasketPage(page, request));
   },
 
   // workflows

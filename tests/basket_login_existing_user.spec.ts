@@ -13,11 +13,18 @@ test.describe.configure({ mode: 'serial' });
 // Scénarios longs sur un serveur serverless lent
 test.setTimeout(180_000);
 
-test.beforeEach(async ({ loginPage, workflow, basketPage }) => {
+// Ancienne version : vidage du panier par l'interface (connexion -> vider -> déconnexion)
+// test.beforeEach(async ({ loginPage, workflow, basketPage }) => {
+//   // On part d'un panier vide : le compte peut avoir gardé des produits d'un run précédent
+//   await workflow.login(EMAIL, PASSWORD);
+//   await basketPage.empty();
+//   await loginPage.logout();
+// });
+
+// Nouvelle version : vidage du panier par l'API (DELETE /api/basket/), plus rapide
+test.beforeEach(async ({ basketPage }) => {
   // On part d'un panier vide : le compte peut avoir gardé des produits d'un run précédent
-  await workflow.login(EMAIL, PASSWORD);
-  await basketPage.empty();
-  await loginPage.logout();
+  await basketPage.emptyViaApi(EMAIL, PASSWORD);
 });
 
 test('récupération du panier au login (utilisateur existant)', async ({ loginPage, workflow, productPage }) => {
