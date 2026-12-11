@@ -1,0 +1,32 @@
+
+import { test as base } from "@playwright/test";
+import { ProductPage } from "./pages/ProductPage";
+import { LoginPage } from "./pages/LoginPage";
+import { HomePage } from "./pages/HomePage";
+
+interface CustomFixtures {
+
+  productPage: ProductPage;
+  loginPage: LoginPage;
+  homePage: HomePage;
+
+  // list other custom fixtures here
+}
+
+const test = base.extend<CustomFixtures>({
+  
+  loginPage: async ({ page }, use) => {
+    await use(new LoginPage(page));
+  },
+  productPage: async ({ page }, use) => {
+    await use(new ProductPage(page));
+  },
+  homePage: async ({ page }, use) => {
+    await use(new HomePage(page));
+  },
+
+  // define other custom fixtures here
+});
+
+export { test };
+export { expect } from "@playwright/test";

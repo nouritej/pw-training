@@ -3,7 +3,6 @@ import { test, expect } from '@playwright/test';
 test('login sucsess', async ({ page }) => {
   // verifier l'acces au site
   await page.goto('');
-  await expect(page.getByRole('link', { name: ' Compte' })).toBeVisible();
   
 // acceder a la page de connexion
   await page.getByRole('link', { name: ' Compte' }).click();
