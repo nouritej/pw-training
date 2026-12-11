@@ -26,8 +26,12 @@ export class ProductPage {
   }
 
   async expectEmtpyBasket() {
-    await this.page.getByRole("button", { name: " Panier" }).click();
-    await expect(this.page.getByText("Votre panier est vide")).toBeVisible();
+    const banner = this.page.getByRole("banner");
+    // Le menu déroulant peut ignorer un clic fait avant le chargement du JS : on réessaie
+    await expect(async () => {
+      await banner.getByRole("button", { name: "Panier" }).click();
+      await expect(this.page.getByText("Votre panier est vide")).toBeVisible({ timeout: 1000 });
+    }).toPass({ timeout: 10_000 });
   }
 
   async expectBasketCount(count: number) {

@@ -3,12 +3,14 @@ import { test as base } from "@playwright/test";
 import { ProductPage } from "./pages/ProductPage";
 import { LoginPage } from "./pages/LoginPage";
 import { HomePage } from "./pages/HomePage";
+import { BasketPage } from "./pages/BasketPage";
 
 interface CustomFixtures {
 
   productPage: ProductPage;
   loginPage: LoginPage;
   homePage: HomePage;
+  basketPage: BasketPage;
 
   // list other custom fixtures here
 }
@@ -23,6 +25,9 @@ const test = base.extend<CustomFixtures>({
   },
   homePage: async ({ page }, use) => {
     await use(new HomePage(page));
+  },
+  basketPage: async ({ page }, use) => {
+    await use(new BasketPage(page));
   },
 
   // define other custom fixtures here
