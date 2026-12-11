@@ -13,20 +13,16 @@ test.describe.configure({ mode: 'serial' });
 // Scénarios longs sur un serveur serverless lent
 test.setTimeout(180_000);
 
-test.beforeEach(async ({ loginPage, homePage, basketPage }) => {
+test.beforeEach(async ({ loginPage, workflow, basketPage }) => {
   // On part d'un panier vide : le compte peut avoir gardé des produits d'un run précédent
-  await loginPage.goto();
-  await loginPage.login(EMAIL, PASSWORD);
-  await homePage.expectLoggedIn(EMAIL);
+  await workflow.login(EMAIL, PASSWORD);
   await basketPage.empty();
   await loginPage.logout();
 });
 
-test('récupération du panier au login (utilisateur existant)', async ({ loginPage, homePage, productPage }) => {
+test('récupération du panier au login (utilisateur existant)', async ({ loginPage, workflow, productPage }) => {
   // On se connecte
-  await loginPage.goto();
-  await loginPage.login(EMAIL, PASSWORD);
-  await homePage.expectLoggedIn(EMAIL);
+  await workflow.login(EMAIL, PASSWORD);
 
   // J'ajoute 1 produit au panier
   await productPage.goto(PRODUCT_1);
@@ -38,17 +34,13 @@ test('récupération du panier au login (utilisateur existant)', async ({ loginP
   await productPage.expectEmtpyBasket();
 
   // Je me reconnecte -> le panier contient 1 produit
-  await loginPage.goto();
-  await loginPage.login(EMAIL, PASSWORD);
-  await homePage.expectLoggedIn(EMAIL);
+  await workflow.login(EMAIL, PASSWORD);
   await productPage.expectBasketCount(1);
 });
 
-test('fusion de panier au login (utilisateur existant)', async ({ loginPage, homePage, productPage }) => {
+test('fusion de panier au login (utilisateur existant)', async ({ loginPage, workflow, productPage }) => {
   // On se connecte
-  await loginPage.goto();
-  await loginPage.login(EMAIL, PASSWORD);
-  await homePage.expectLoggedIn(EMAIL);
+  await workflow.login(EMAIL, PASSWORD);
 
   // J'ajoute 1 produit au panier
   await productPage.goto(PRODUCT_1);
@@ -65,8 +57,6 @@ test('fusion de panier au login (utilisateur existant)', async ({ loginPage, hom
   await productPage.expectBasketCount(1);
 
   // Je me reconnecte -> le panier contient 2 produits
-  await loginPage.goto();
-  await loginPage.login(EMAIL, PASSWORD);
-  await homePage.expectLoggedIn(EMAIL);
+  await workflow.login(EMAIL, PASSWORD);
   await productPage.expectBasketCount(2);
 });
